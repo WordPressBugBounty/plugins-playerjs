@@ -3,7 +3,7 @@
  * Plugin Name:       PlayerJS
  * Plugin URI:        https://playerjs.com/docs/q=wordpress
  * Description:       Embed your created player in PlayerJS Builder and play HTML5 Video, Audio, HLS, DASH, YouTube, Vimeo
- * Version:           2.24
+ * Version:           2.25
  * Author:            Playerjs.com
  * Author URI:        https://playerjs.com
  * License:           GPL-2.0+
@@ -28,7 +28,7 @@ if(is_admin()) {
 
         class PLAYERJS_HTML5 {
 
-            var $plugin_version = '2.23';
+            var $plugin_version = '2.25';
 
             function __construct() {
                 define('PLAYERJS_VERSION', $this->plugin_version);
@@ -107,14 +107,24 @@ function playerjs_content($x){
 }
 
 function playerjs_content2($x){
-    $p = $GLOBALS['playerjs_configs'];
-    if(isset($p)){
-        $x.= '<script>function PlayerjsAsync(){';
-        foreach ($p as $k => $v){
-            $x.='var '.$k.' = new Playerjs({'.$v.'});';
-        }
+    if (empty($GLOBALS['playerjs_configs'])) {
+        return $x;
     }
-    return $x.'} if(window["Playerjs"]){PlayerjsAsync();}</script>';
+
+    $p = $GLOBALS['playerjs_configs'];
+    $x .= '<script>function PlayerjsAsync(){';
+
+    foreach ($p as $k => $v){
+        $var_name = preg_replace('/[^a-zA-Z0-9_]/', '', (string) $k);
+
+        if ($var_name === '') {
+            continue;
+        }
+
+        $x .= 'var ' . $var_name . ' = new Playerjs({' . $v . '});';
+    }
+
+    return $x . '} if(window["Playerjs"]){PlayerjsAsync();}</script>';
 }
 
 function playerjs_com_handler($atts) {
@@ -150,7 +160,7 @@ function playerjs_com_handler($atts) {
             }
 
             if($k=="file"){
-                $r = md5($v);
+                //$r = md5($v);
                 $base = dirname( __FILE__ ) . '/admin/playerjs_base64.php';
                 if(file_exists($base)){
                     include_once($base);
@@ -164,19 +174,19 @@ function playerjs_com_handler($atts) {
             if($k=="watermark" && $v==1){
                 if($u){
                     if($u->data->ID>0){
-                        $vars.=',wid:"'.$u->data->user_login.'"';
+                        $vars .= ',' . wp_json_encode('wid') . ':' . wp_json_encode((string) $u->data->user_login);
                         $dont = true;
                     }
                 }
             }
 
             if(!$dont && $k!='align' && $k!='margin' && $k!='width' && $k!='height'){
-                $vars .= ','.$k.':"'.$v.'"';
+                $vars .= ',' . wp_json_encode((string) $k) . ':' . wp_json_encode((string) $v);
             }
         }
 
         if(!isset($atts['replace'])){
-            $vars.= ',id:"playerjs'.$r.'"';
+            $vars .= ',' . wp_json_encode('id') . ':' . wp_json_encode('playerjs' . $r);
         }
 
         $align = playerjs_com_get_option('align',0,'');
@@ -226,14 +236,14 @@ function playerjs_com_handler($atts) {
             $height = str_replace('%','',$height);
             $height = str_replace('px','',$height);
             $style.='height:'.intval($height).$height_ext.';';
-            $vars .= ',aspect:"off"';
+            $vars .= ',' . wp_json_encode('aspect') . ':' . wp_json_encode('off');
         }
     }
     if(substr($vars,0,1)==","){
         $vars = substr($vars,1);
     }
     if(!isset($atts['replace'])){
-        $x = ($align=='center'?'<center>':'').'<div id="playerjs'.$r.'" '.($style!=''?'style="'.$style.'"':'').'></div>'.($align=='center'?'</center>':'');
+        $x = ($align=='center'?'<center>':'').'<div id="playerjs'.$r.'" '.($style!=''?'style="'.esc_attr($style).'"':'').'></div>'.($align=='center'?'</center>':'');
     }else{
         $x = '';
     }

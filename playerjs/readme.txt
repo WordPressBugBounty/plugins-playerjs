@@ -4,8 +4,8 @@ Plugin URI: https://playerjs.com/docs/q=wordpress
 Author link: https://playerjs.com
 Tags: PlayerJS, HTML5 player, video player, audio player, HLS player, DASH player, YouTube player, Vimeo player
 Requires at least: 4.6
-Tested up to: 6.7.2
-Stable tag: 2.24
+Tested up to: 7.0
+Stable tag: 2.25
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,3 +145,12 @@ You can use option `height:` in shortcode (height:300), when <a href="https://pl
 
 = 2.20-2.21 =
 * Bug fixed
+
+= 2.22 =
+* Asynchronous script loading
+
+= 2.23 =
+* Bug fixed, default player updated
+
+= 2.24 =
+* Fixed XSS plugin vulnerable
