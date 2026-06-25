@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       PlayerJS
+ * Plugin Name:       PlayerJS - Free Custom HTML5 Video and Audio Player Builder
  * Plugin URI:        https://playerjs.com/docs/q=wordpress
- * Description:       Embed your created player in PlayerJS Builder and play HTML5 Video, Audio, HLS, DASH, YouTube, Vimeo
+ * Description:       Build custom HTML5 video and audio players with the free PlayerJS online builder and embed them in WordPress using a simple shortcode
  * Version:           2.25
  * Author:            Playerjs.com
  * Author URI:        https://playerjs.com

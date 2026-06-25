@@ -1,8 +1,8 @@
-=== PlayerJS ===
+=== PlayerJS - Free Custom HTML5 Video and Audio Player Builder ===
 Contributors: playerjs
 Plugin URI: https://playerjs.com/docs/q=wordpress
 Author link: https://playerjs.com
-Tags: PlayerJS, HTML5 player, video player, audio player, HLS player, DASH player, YouTube player, Vimeo player
+Tags: PlayerJS, HTML5 player, video player, audio player, HLS player
 Requires at least: 4.6
 Tested up to: 7.0
 Stable tag: 2.25
@@ -10,7 +10,7 @@ Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The official plugin for PlayerJS.com - video & audio player builder. Make an awesome player for your website for free.
+The official WordPress plugin for PlayerJS.com — a free online builder for custom HTML5 video and audio players.
 
 == Description ==
 
@@ -154,3 +154,6 @@ You can use option `height:` in shortcode (height:300), when <a href="https://pl
 
 = 2.24 =
 * Fixed XSS plugin vulnerable
+
+= 2.25 =
+* Security and default player update
